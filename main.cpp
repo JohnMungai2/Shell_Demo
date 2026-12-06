@@ -1,19 +1,55 @@
 #include <QApplication>
-#include <QLabel>
+#include <QFontDatabase>
+#include <QLineEdit>
 #include <QMainWindow>
+#include <QPlainTextEdit>
+#include <QVBoxLayout>
+#include <QWidget>
+#include <iostream>
+#include "UserInput/InputHandling.cpp"
 
 int main(int argc, char *argv[]) {
     QApplication app(argc, argv);
 
     QMainWindow window; // Declared FIRST so it is destroyed LAST
-    QLabel label("jsh @*");
-    label.setAlignment(Qt::AlignLeft | Qt::AlignTop);
-    window.setCentralWidget(&label);
+    window.setWindowTitle("Shell UI");
+
+    QWidget central(&window);
+    QVBoxLayout layout(&central);
+    layout.setContentsMargins(0, 0, 0, 0);
+    layout.setSpacing(0);
+
+    QFont mono = QFontDatabase::systemFont(QFontDatabase::FixedFont);
+    mono.setPointSize(11);
+
+    QPlainTextEdit output;
+    output.setReadOnly(true);
+    output.setFont(mono);
+    output.setStyleSheet("background-color: #121212; color: #e6e6e6; border: none; padding: 8px;");
+    output.appendPlainText("zsh %");
+
+    QLineEdit prompt;
+    prompt.setFont(mono);
+    prompt.setPlaceholderText("zsh % ");
+    prompt.setStyleSheet("background-color: #1e1e1e; color: #7ee787; border: none; border-top: 1px solid #30363d; padding: 8px;");
+
+    layout.addWidget(&output);
+    layout.addWidget(&prompt);
+    window.setCentralWidget(&central);
+
+    QObject::connect(&prompt, &QLineEdit::returnPressed, [&]() {
+        const QString line = prompt.text();
+        InputHandling::InputPars(line.toStdString());
+        output.appendPlainText("zsh % " + line);
+        prompt.clear();
+    });
+    prompt.setFocus();
     window.resize(800, 600);
     window.show();
 
     return app.exec();
 }
+
 
 
 /*
