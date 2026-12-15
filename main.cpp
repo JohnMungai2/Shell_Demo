@@ -6,6 +6,7 @@
 #include <QVBoxLayout>
 #include <QWidget>
 #include <iostream>
+#include "User/UserAccount.cpp"
 #include "UserInput/InputHandling.cpp"
 
 int main(int argc, char *argv[]) {
@@ -21,16 +22,16 @@ int main(int argc, char *argv[]) {
 
     QFont mono = QFontDatabase::systemFont(QFontDatabase::FixedFont);
     mono.setPointSize(11);
-
+    UserAccount user;
     QPlainTextEdit output;
     output.setReadOnly(true);
     output.setFont(mono);
     output.setStyleSheet("background-color: #121212; color: #e6e6e6; border: none; padding: 8px;");
-    output.appendPlainText("zsh %");
+    output.appendPlainText(user.getUserName() + QStringLiteral("@Macbook $"));
 
     QLineEdit prompt;
     prompt.setFont(mono);
-    prompt.setPlaceholderText("zsh % ");
+    prompt.setPlaceholderText("input");
     prompt.setStyleSheet("background-color: #1e1e1e; color: #7ee787; border: none; border-top: 1px solid #30363d; padding: 8px;");
 
     layout.addWidget(&output);
@@ -40,7 +41,7 @@ int main(int argc, char *argv[]) {
     QObject::connect(&prompt, &QLineEdit::returnPressed, [&]() {
         const QString line = prompt.text();
         InputHandling::InputPars(line.toStdString());
-        output.appendPlainText("zsh % " + line);
+        output.appendPlainText(user.getUserName() + QStringLiteral("@Macbook $ ") + line);
         prompt.clear();
     });
     prompt.setFocus();

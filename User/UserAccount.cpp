@@ -1,0 +1,22 @@
+#include <iostream>
+#include <pwd.h>
+#include <unistd.h>
+class UserAccount {
+    private:
+        const char* username;
+    public:
+        UserAccount() {
+            uid_t realUser = getuid();
+            uid_t effectiveUser = geteuid();
+            struct passwd* pw = getpwuid(effectiveUser);
+            username = (pw != nullptr && pw->pw_name != nullptr) ? pw->pw_name : "unknown";
+        }
+
+        const char* getUserName() {
+            if (username != nullptr) {
+                return username;
+            }
+            return NULL;
+
+        }
+};
