@@ -3,22 +3,19 @@
 class InputHandling {
     public:
         static void InputPars(std::string input) {
-            vector<string> UserInputTokens;
-            std::string target == NULL;
+            std::vector<std::string> UserInputTokens;
+            std::string token = " ";
             int i = 0;
-            for (int i = 1; i < input.length() + 1; i ++) {
-
-                if (input[i - 1] =! " " && input[i] == " ") {
-                    UserInputTokens.push_back(target)
-                } else if (input[i - 1] =! " ") {
-                    target += input[i - 1];
+            while (i <= input.size()) {
+                if (input[i] != ' ') {
+                    token += input[i];
                 }
+                if ((token != " ") && ((input[i + 1] == ' ') || (i == input.size()))) {
+                    UserInputTokens.push_back(token);
+                    token = " ";
+                }
+                i++;
             }
-            swich(target){
-                case: "ls"
 
-                default:
-                    std::cout << std::string("the command is") + std::string(target) << std::endl;
-            }
         }
 };
