@@ -1,13 +1,14 @@
 #include <iostream>
 #include <vector>
-class InputHandling {
+class InputHandler {
     public:
-        static void InputPars(std::string input) {
+        std::vector<std::string> InputPars(std::string input) {
             std::vector<std::string> UserInputTokens;
             std::string token = " ";
             int i = 0;
+            // loops through every character in the the string
             while (i <= input.size()) {
-                if (input[i] != ' ') {
+                if (input[i] != ' ') { // if the chracter isnt empty concatenate  
                     token += input[i];
                 }
                 if ((token != " ") && ((input[i + 1] == ' ') || (i == input.size()))) {
@@ -16,6 +17,7 @@ class InputHandling {
                 }
                 i++;
             }
+            return UserInputTokens;
 
         }
 };

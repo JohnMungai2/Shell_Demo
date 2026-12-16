@@ -1,4 +1,5 @@
 #include <QApplication>
+#include <vector>
 #include <QFontDatabase>
 #include <QLineEdit>
 #include <QMainWindow>
@@ -6,8 +7,9 @@
 #include <QVBoxLayout>
 #include <QWidget>
 #include <iostream>
-#include "User/UserAccount.cpp"
-#include "UserInput/InputHandling.cpp"
+#include "ShellEngine/ShellSession.cpp"
+#include "ShellEngine/InputParser.cpp"
+
 
 int main(int argc, char *argv[]) {
     QApplication app(argc, argv);
@@ -41,6 +43,7 @@ int main(int argc, char *argv[]) {
     QObject::connect(&prompt, &QLineEdit::returnPressed, [&]() {
         const QString line = prompt.text();
         InputHandling::InputPars(line.toStdString());
+
         output.appendPlainText(user.getUserName() + QStringLiteral("@Macbook $ ") + line);
         prompt.clear();
     });
