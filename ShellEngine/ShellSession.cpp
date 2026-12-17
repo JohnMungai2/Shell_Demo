@@ -5,7 +5,6 @@ class ShellSession {
     // this is for the state of the folder, tells us which folder we are in
     private:
         const char* username;
-        const char* 
     public:
         UserAccount() {
             uid_t realUser = getuid();

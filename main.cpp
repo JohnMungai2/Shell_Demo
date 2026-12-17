@@ -7,8 +7,7 @@
 #include <QVBoxLayout>
 #include <QWidget>
 #include <iostream>
-#include "ShellEngine/ShellSession.cpp"
-#include "ShellEngine/InputParser.cpp"
+#include "ShellEngine/ShellEngine.cpp"
 
 
 int main(int argc, char *argv[]) {
@@ -42,7 +41,7 @@ int main(int argc, char *argv[]) {
 
     QObject::connect(&prompt, &QLineEdit::returnPressed, [&]() {
         const QString line = prompt.text();
-        InputHandling::InputPars(line.toStdString());
+        ShellEngine.shellengine(line.toStdString());
 
         output.appendPlainText(user.getUserName() + QStringLiteral("@Macbook $ ") + line);
         prompt.clear();
