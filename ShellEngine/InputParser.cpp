@@ -20,4 +20,11 @@ class InputHandler {
             return UserInputTokens;
 
         }
+
+        enum class CommandType {
+            Empty,
+            BuiltIn,
+            External,
+            Invalid
+        };
 };
