@@ -41,7 +41,6 @@ int main(int argc, char *argv[]) {
 
     QObject::connect(&prompt, &QLineEdit::returnPressed, [&]() {
         const QString line = prompt.text();
-        ShellEngine.shellengine(line.toStdString());
 
         output.appendPlainText(user.getUserName() + QStringLiteral("@Macbook $ ") + line);
         prompt.clear();

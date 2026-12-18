@@ -1,13 +1,8 @@
 #include <iostream>
 #include <vector>
-class InputHandler {
+class InputParser {
     public:
-        InputParser () {
-
-        }
-
-
-        static std::vector<std::string> InputPars(std::string input) {
+        static std::vector<std::string> InputParser(std::string input) {
             std::vector<std::string> UserInputTokens;
             std::string token = " ";
             int i = 0;
