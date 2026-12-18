@@ -1,5 +1,4 @@
 class DirectoryFileCommands {
     public:
-        static std::string DirectoryFileCommandsArry[1];
-        DirectoryFileCommandsArry[0] = "ls";
+        static std::string DirectoryFileCommandsArry[1] = {"ls"};
 };
