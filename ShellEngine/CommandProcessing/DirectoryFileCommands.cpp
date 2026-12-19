@@ -1,4 +1,8 @@
+#include <array>
+#include <string>
+
 class DirectoryFileCommands {
     public:
-        static std::string DirectoryFileCommandsArry[1] = {"ls"};
+        static constexpr std::array<std::string, 1> DirectoryFileCommandsArry = {"ls"};
+
 };

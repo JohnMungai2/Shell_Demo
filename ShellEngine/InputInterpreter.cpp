@@ -1,34 +1,42 @@
-#include "ShellEngine/CommandProcessing/DirectoryFileCommands.cpp"
-#include <unordered_map>
+#include "CommandProcessing/DirectoryFileCommands.cpp"
+#include "InputParser.cpp"
+#include <array>
+#include <map>
+
 class InputInterpreter {
     private:
 
-        int CommandArray[1][1]; // create matrix hear with a list of all the list of command types
-
         enum CommandType {
-            DirectoryFileCommand = DirectoryFileCommands::DirectoryFileCommandsArry;
-        }
+            NullCommand,
+            DirectoryFileCommand 
+        };
+
+        std::map<CommandType, std::array<std::string, 1>> CommandArrays;
+
 
     public:
 
-        InputInterpreter(std::string input) {
-            std::vector<std::string> InputTokens = InputParser::InputParser(input);
-            CommandArray[1] = {
-                CommandType::DirectoryFileCommand;
-            }
+        InputInterpreter() {
+            CommandArrays.emplace(
+                CommandType::DirectoryFileCommand,
+                DirectoryFileCommands::DirectoryFileCommandsArry
+            );
         }
 
         CommandType findCommandType(std::string input) {
-            std::vector<std::string> InputTokens = InputParser::InputParser(input);
-            for (int i = 0; i < CommandArray.size(); i++) {
-                for (int j = 0; j < CommandArray[i].size(); j++) {
-                    if (CommandArray[i][j] ==  InputTokens[0]) {
-                        return CommandArray[i];
-                        std::cout << "command type has been found"<< endl;
+            std::vector<std::string> InputTokens = InputParser::inputparser(input);
+            for (const auto& [CommandType, array] : CommandArrays) {
+                std::cout << array[0].length() << std::endl;
+                std::cout << InputTokens[0].length() << std::endl;
+                for (int j = 0; j < array.size(); j++) {
+                    if (array[j] ==  InputTokens[0]) {
+                        std::cout << "command type has been found"<< std::endl;
+                        return CommandType;
                     }
                 }
-            }
+            } 
+            return CommandType::NullCommand;
         }
 
         
-}
+};

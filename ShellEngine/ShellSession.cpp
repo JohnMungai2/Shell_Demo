@@ -6,7 +6,7 @@ class ShellSession {
     private:
         const char* username;
     public:
-        UserAccount() {
+        ShellSession() {
             uid_t realUser = getuid();
             uid_t effectiveUser = geteuid();
             struct passwd* pw = getpwuid(effectiveUser);

@@ -7,7 +7,8 @@
 #include <QVBoxLayout>
 #include <QWidget>
 #include <iostream>
-#include "ShellEngine/ShellEngine.cpp"
+#include "ShellEngine/InputInterpreter.cpp"
+#include "ShellEngine/ShellSession.cpp"
 
 
 int main(int argc, char *argv[]) {
@@ -23,12 +24,12 @@ int main(int argc, char *argv[]) {
 
     QFont mono = QFontDatabase::systemFont(QFontDatabase::FixedFont);
     mono.setPointSize(11);
-    UserAccount user;
     QPlainTextEdit output;
     output.setReadOnly(true);
     output.setFont(mono);
     output.setStyleSheet("background-color: #121212; color: #e6e6e6; border: none; padding: 8px;");
-    output.appendPlainText(user.getUserName() + QStringLiteral("@Macbook $"));
+    ShellSession* user = new ShellSession();
+    output.appendPlainText(user -> getUserName() + QStringLiteral("@Macbook $"));
 
     QLineEdit prompt;
     prompt.setFont(mono);
@@ -41,8 +42,9 @@ int main(int argc, char *argv[]) {
 
     QObject::connect(&prompt, &QLineEdit::returnPressed, [&]() {
         const QString line = prompt.text();
-
-        output.appendPlainText(user.getUserName() + QStringLiteral("@Macbook $ ") + line);
+        InputInterpreter* p = new InputInterpreter();
+        p -> findCommandType(line.toStdString()); 
+        output.appendPlainText(user-> getUserName() + QStringLiteral("@Macbook $ ") + line);
         prompt.clear();
     });
     prompt.setFocus();
