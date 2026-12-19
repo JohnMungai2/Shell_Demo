@@ -7,7 +7,7 @@ class InputParser {
             std::string token = "";
             int i = 0;
             // loops through every character in the the string
-            while (i <= input.size()) {
+            while (i <= input.size()) { // change this to a for loop
                 if (input[i] != ' ' & input[i] != '/') { // if the chracter isnt empty concatenate  
                     token += input[i];
                 } else if (input[i] == '/') {
