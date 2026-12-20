@@ -14,7 +14,7 @@
 int main(int argc, char *argv[]) {
     QApplication app(argc, argv);
 
-    QMainWindow window; // Declared FIRST so it is destroyed LAST
+    QMainWindow window; 
     window.setWindowTitle("Shell UI");
 
     QWidget central(&window);
@@ -22,6 +22,7 @@ int main(int argc, char *argv[]) {
     layout.setContentsMargins(0, 0, 0, 0);
     layout.setSpacing(0);
 
+    // this block creates the read only text wedget
     QFont mono = QFontDatabase::systemFont(QFontDatabase::FixedFont);
     mono.setPointSize(11);
     QPlainTextEdit output;
@@ -30,7 +31,8 @@ int main(int argc, char *argv[]) {
     output.setStyleSheet("background-color: #121212; color: #e6e6e6; border: none; padding: 8px;");
     ShellSession* user = new ShellSession();
     output.appendPlainText(user -> getUserName() + QStringLiteral("@Macbook $"));
-
+    
+    //this line creates a single lined command input feild
     QLineEdit prompt;
     prompt.setFont(mono);
     prompt.setPlaceholderText("input");
@@ -40,6 +42,8 @@ int main(int argc, char *argv[]) {
     layout.addWidget(&prompt);
     window.setCentralWidget(&central);
 
+    // this block connects the user input to a lamda function that reads the user input, passes it
+    // to the shell engine, and outputs the result of what the shell engnie produced
     QObject::connect(&prompt, &QLineEdit::returnPressed, [&]() {
         const QString line = prompt.text();
         InputInterpreter* p = new InputInterpreter();
