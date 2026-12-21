@@ -40,7 +40,7 @@ class InputInterpreter {
                 // loops through each array to find the command the user is trying to use
                 for (int j = 0; j < array.size(); j++) {
 
-                    // if there is a match return the command type enum value key
+                    // if there is a match return the command type enum value map key
                     if (array[j] ==  InputTokens[0]) {
                         std::cout << "command type has been found"<< std::endl;
                         return CommandType;
